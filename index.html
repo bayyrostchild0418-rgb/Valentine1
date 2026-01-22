@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For My Valentine ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+    }
+
+    .slider {
+      display: flex;
+      width: 400vw;
+      height: 100vh;
+      transition: transform 0.8s ease-in-out;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff4d6d;
+      cursor: pointer;
+    }
+
+    img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 4px solid white;
+    }
+
+    /* Love Rain */
+    .love {
+      position: fixed;
+      top: -20px;
+      font-size: 20px;
+      color: #fff;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      from {
+        transform: translateY(-10vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Autoplay Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="slider" id="slider">
+
+    <!-- Slide 1 -->
+    <div class="slide">
+      <h1>Happy Valentine’s Day ❤️</h1>
+      <p>Untuk kamu, yang selalu bikin hariku lebih indah.</p>
+      <button onclick="nextSlide()">Next 💌</button>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+      <img src="foto-dia.jpg" alt="My Love">
+      <h1>My Beautiful Girl 💕</h1>
+      <p>
+        Hai <strong>Park Jihu</strong>,  
+        setiap senyummu selalu bikin aku jatuh cinta lagi dan lagi.
+      </p>
+      <button onclick="nextSlide()">Next 💖</button>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+      <h1>My Feelings 💗</h1>
+      <p>
+        Aku nggak janji jadi yang paling sempurna,  
+        tapi aku janji akan selalu berusaha  
+        bikin kamu bahagia.
+      </p>
+      <button onclick="nextSlide()">Next 💘</button>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+      <h1>Will You Be My Valentine? 💕</h1>
+      <p>
+        Aku mau terus ada di sampingmu,  
+        hari ini dan seterusnya.
+      </p>
+      <button onclick="alert('Park Jihu said YES ❤️🥰')">YES ❤️</button>
+    </div>
+
+  </div>
+
+  <script>
+    let currentSlide = 0;
+
+    function nextSlide() {
+      currentSlide++;
+      document.getElementById("slider").style.transform =
+        "translateX(-" + currentSlide * 100 + "vw)";
+    }
+
+    // Love Rain Generator
+    function createLove() {
+      const love = document.createElement("div");
+      love.classList.add("love");
+      love.innerHTML = "❤️";
+      love.style.left = Math.random() * 100 + "vw";
+      love.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      love.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+      document.body.appendChild(love);
+
+      setTimeout(() => {
+        love.remove();
+      }, 5000);
+    }
+
+    setInterval(createLove, 200);
+
+    // Force music play on first tap (for mobile autoplay policy)
+    document.addEventListener("click", () => {
+      const music = document.getElementById("bg-music");
+      music.play();
+    });
+  </script>
+
+</body>
+</html>
